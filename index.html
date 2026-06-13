@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميدو ستور - شحن شدات ببجي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#F0A500;
+  --gold-light:#FFD166;
+  --orange:#FF6B00;
+  --navy:#0A0E1A;
+  --navy-mid:#111827;
+  --navy-light:#1A2236;
+  --navy-card:#151E30;
+  --white:#FFFFFF;
+  --gray:#94A3B8;
+  --gray-light:#CBD5E1;
+  --text-muted:#64748B;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  direction:rtl;
+  overflow-x:hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{
+  background:linear-gradient(90deg,#0A0E1A 0%,#0F1826 50%,#0A0E1A 100%);
+  border-bottom:1px solid rgba(240,165,0,0.3);
+  padding:10px 0;
+  overflow:hidden;
+}
+.trust-bar-inner{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+  padding:0 20px;
+}
+.trust-badge{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--gold-light);
+  white-space:nowrap;
+}
+.trust-badge .badge-icon{font-size:16px}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,14,26,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(240,165,0,0.15);
+  padding:14px 0;
+}
+.nav-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+.logo-icon{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 0 20px rgba(240,165,0,0.4);
+}
+.logo-text{
+  font-size:22px;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.logo-sub{
+  font-size:11px;
+  color:var(--gray);
+  font-weight:400;
+  -webkit-text-fill-color:var(--gray);
+}
+.nav-links{
+  display:flex;
+  gap:28px;
+  list-style:none;
+}
+.nav-links a{
+  color:var(--gray-light);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:var(--navy)!important;
+  padding:9px 20px;
+  border-radius:8px;
+  font-weight:700!important;
+  font-size:13px!important;
+  transition:transform .2s,box-shadow .2s!important;
+  box-shadow:0 0 15px rgba(240,165,0,0.3);
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 25px rgba(240,165,0,0.5)!important}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding:80px 24px 60px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,rgba(240,165,0,0.08) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 50%,rgba(255,107,0,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 50%,rgba(240,165,0,0.05) 0%,transparent 60%),
+    var(--navy);
+  z-index:0;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(240,165,0,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(240,165,0,0.04) 1px,transparent 1px);
+  background-size:50px 50px;
+  z-index:1;
+}
+.hero-glow-1{
+  position:absolute;
+  top:-100px;right:-150px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(240,165,0,0.12) 0%,transparent 70%);
+  z-index:1;
+  animation:pulse1 4s ease-in-out infinite;
+}
+.hero-glow-2{
+  position:absolute;
+  bottom:-100px;left:-150px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,107,0,0.1) 0%,transparent 70%);
+  z-index:1;
+  animation:pulse1 5s ease-in-out infinite reverse;
+}
+@keyframes pulse1{
+  0%,100%{opacity:.5;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.1)}
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1200px;
+  margin:0 auto;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.hero-content{}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(240,165,0,0.1);
+  border:1px solid rgba(240,165,0,0.3);
+  border-radius:50px;
+  padding:6px 16px;
+  font-size:13px;
+  color:var(--gold);
+  font-weight:700;
+  margin-bottom:24px;
+  animation:fadeInDown .6s ease forwards;
+}
+.eyebrow-dot{
+  width:8px;height:8px;
+  background:var(--gold);
+  border-radius:50%;
+  animation:blink 1.5s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{
+  font-size:clamp(28px,4vw,52px);
+  font-weight:900;
+  line-height:1.2;
+  margin-bottom:20px;
+  animation:fadeInDown .7s ease .1s both;
+}
+.hero-title .line1{
+  display:block;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title .line2{
+  display:block;
+  color:var(--white);
+  margin-top:4px;
+}
+.hero-desc{
+  font-size:17px;
+  color:var(--gray);
+  line-height:1.8;
+  margin-bottom:32px;
+  font-weight:400;
+  animation:fadeInDown .7s ease .2s both;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  animation:fadeInDown .7s ease .3s both;
+}
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:var(--navy);
+  font-family:'Cairo',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  padding:14px 32px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 30px rgba(240,165,0,0.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(240,165,0,0.6)}
+.btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:transparent;
+  color:var(--gold);
+  font-family:'Cairo',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  padding:13px 28px;
+  border-radius:10px;
+  border:1.5px solid rgba(240,165,0,0.5);
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .2s;
+}
+.btn-secondary:hover{background:rgba(240,165,0,0.1);border-color:var(--gold)}
+.hero-stats{
+  display:flex;
+  gap:32px;
+  margin-top:40px;
+  animation:fadeInDown .7s ease .4s both;
+}
+.stat-item{text-align:center}
+.stat-num{
+  display:block;
+  font-size:28px;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{
+  font-size:12px;
+  color:var(--gray);
+  font-weight:400;
+  margin-top:2px;
+}
+
+/* Hero Visual */
+.hero-visual{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  animation:fadeInLeft .8s ease .2s both;
+}
+.hero-card-visual{
+  width:340px;
+  background:rgba(21,30,48,0.85);
+  border:1px solid rgba(240,165,0,0.25);
+  border-radius:20px;
+  padding:32px;
+  backdrop-filter:blur(20px);
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(240,165,0,0.08);
+}
+.hc-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(240,165,0,0.15);
+  border:1px solid rgba(240,165,0,0.3);
+  border-radius:50px;
+  padding:5px 14px;
+  font-size:12px;
+  color:var(--gold);
+  font-weight:700;
+  margin-bottom:20px;
+}
+.hc-uc-display{
+  text-align:center;
+  padding:24px 0;
+  border:1px solid rgba(240,165,0,0.15);
+  border-radius:14px;
+  margin-bottom:20px;
+  background:rgba(240,165,0,0.04);
+  position:relative;
+  overflow:hidden;
+}
+.hc-uc-display::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(240,165,0,0.1),transparent 60%);
+}
+.uc-coin{font-size:48px;display:block;line-height:1}
+.uc-amount{
+  display:block;
+  font-size:42px;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.1;
+}
+.uc-label{
+  font-size:14px;
+  color:var(--gray);
+  margin-top:4px;
+  display:block;
+}
+.hc-price{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+.hc-price-label{font-size:14px;color:var(--gray)}
+.hc-price-val{
+  font-size:22px;
+  font-weight:900;
+  color:var(--gold);
+}
+.hc-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:var(--navy);
+  font-family:'Cairo',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  padding:13px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 20px rgba(240,165,0,0.4);
+}
+.hc-btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(240,165,0,0.6)}
+.float-badge{
+  position:absolute;
+  background:rgba(21,30,48,0.9);
+  border:1px solid rgba(240,165,0,0.3);
+  border-radius:12px;
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+  backdrop-filter:blur(10px);
+  white-space:nowrap;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+.fb1{top:-20px;left:-30px;animation:float1 3s ease-in-out infinite}
+.fb2{bottom:20px;left:-40px;animation:float1 3s ease-in-out infinite .5s}
+.fb3{top:40px;right:-40px;animation:float1 3s ease-in-out infinite 1s}
+.fb-icon{font-size:20px}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+/* ─── SECTION BASE ─── */
+.section{
+  padding:80px 24px;
+  max-width:1200px;
+  margin:0 auto;
+}
+.section-header{
+  text-align:center;
+  margin-bottom:56px;
+}
+.section-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(240,165,0,0.1);
+  border:1px solid rgba(240,165,0,0.25);
+  border-radius:50px;
+  padding:5px 16px;
+  font-size:12px;
+  color:var(--gold);
+  font-weight:700;
+  margin-bottom:14px;
+  letter-spacing:.5px;
+}
+.section-title{
+  font-size:clamp(24px,3.5vw,40px);
+  font-weight:900;
+  line-height:1.25;
+  margin-bottom:12px;
+}
+.section-title span{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-desc{
+  font-size:16px;
+  color:var(--gray);
+  line-height:1.7;
+  max-width:550px;
+  margin:0 auto;
+}
+.section-divider{
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,165,0,0.2),transparent);
+  margin:0;
+}
+
+/* ─── UC PACKAGES ─── */
+.packages-section{
+  background:var(--navy-mid);
+  padding:80px 0;
+}
+.packages-section .section{padding-top:0;padding-bottom:0}
+.packages-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.pkg-card{
+  position:relative;
+  background:var(--navy-card);
+  border:1px solid rgba(240,165,0,0.12);
+  border-radius:18px;
+  padding:28px 24px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  overflow:hidden;
+  cursor:pointer;
+}
+.pkg-card::before{
+  content:'';
+  position:absolute;
+  top:0;right:0;
+  width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;
+  transition:opacity .3s;
+}
+.pkg-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(240,165,0,0.4);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 30px rgba(240,165,0,0.1);
+}
+.pkg-card:hover::before{opacity:1}
+.pkg-card.popular{
+  border-color:rgba(240,165,0,0.35);
+  box-shadow:0 0 30px rgba(240,165,0,0.08);
+}
+.popular-badge{
+  position:absolute;
+  top:16px;left:16px;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:var(--navy);
+  font-size:11px;
+  font-weight:700;
+  padding:4px 12px;
+  border-radius:50px;
+}
+.pkg-glow{
+  position:absolute;
+  top:-40px;right:-40px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(240,165,0,0.08),transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  transition:opacity .3s;
+  opacity:0;
+}
+.pkg-card:hover .pkg-glow{opacity:1}
+.pkg-icon{
+  font-size:36px;
+  margin-bottom:16px;
+  display:block;
+  line-height:1;
+}
+.pkg-uc{
+  font-size:32px;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;
+  margin-bottom:4px;
+}
+.pkg-name{
+  font-size:14px;
+  color:var(--gray);
+  display:block;
+  margin-bottom:20px;
+}
+.pkg-divider{
+  height:1px;
+  background:rgba(240,165,0,0.1);
+  margin-bottom:20px;
+}
+.pkg-price{
+  font-size:26px;
+  font-weight:900;
+  color:var(--white);
+  display:block;
+  margin-bottom:4px;
+}
+.pkg-price-label{
+  font-size:12px;
+  color:var(--text-muted);
+  display:block;
+  margin-bottom:20px;
+}
+.pkg-btn{
+  width:100%;
+  background:transparent;
+  border:1.5px solid rgba(240,165,0,0.4);
+  color:var(--gold);
+  font-family:'Cairo',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  padding:11px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all .25s;
+}
+.pkg-card:hover .pkg-btn,.pkg-btn:hover{
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  border-color:transparent;
+  color:var(--navy);
+  box-shadow:0 4px 20px rgba(240,165,0,0.4);
+}
+
+/* ─── FEATURES ─── */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.feat-card{
+  background:var(--navy-card);
+  border:1px solid rgba(240,165,0,0.1);
+  border-radius:16px;
+  padding:28px 22px;
+  transition:transform .3s,border-color .3s;
+  text-align:center;
+}
+.feat-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(240,165,0,0.3);
+}
+.feat-icon{
+  width:60px;height:60px;
+  background:rgba(240,165,0,0.1);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  margin:0 auto 18px;
+  transition:transform .3s;
+  border:1px solid rgba(240,165,0,0.15);
+}
+.feat-card:hover .feat-icon{transform:scale(1.1)}
+.feat-title{
+  font-size:17px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.feat-desc{
+  font-size:14px;
+  color:var(--gray);
+  line-height:1.7;
+}
+
+/* ─── ORDER FORM ─── */
+.form-section{
+  background:var(--navy-mid);
+  padding:80px 0;
+}
+.form-section .section{padding-top:0;padding-bottom:0}
+.form-wrapper{
+  max-width:620px;
+  margin:0 auto;
+  background:var(--navy-card);
+  border:1px solid rgba(240,165,0,0.15);
+  border-radius:20px;
+  padding:40px 36px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+  position:relative;
+  overflow:hidden;
+}
+.form-wrapper::before{
+  content:'';
+  position:absolute;top:0;right:0;left:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--orange),transparent);
+}
+.form-group{
+  margin-bottom:20px;
+}
+.form-label{
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  color:var(--gray-light);
+  margin-bottom:8px;
+}
+.form-label .req{color:var(--gold)}
+.form-input,
+.form-select{
+  width:100%;
+  background:rgba(10,14,26,0.6);
+  border:1.5px solid rgba(240,165,0,0.2);
+  border-radius:10px;
+  padding:13px 16px;
+  font-family:'Cairo',sans-serif;
+  font-size:15px;
+  color:var(--white);
+  direction:rtl;
+  transition:border-color .2s,box-shadow .2s;
+  outline:none;
+}
+.form-input::placeholder{color:var(--text-muted)}
+.form-input:focus,.form-select:focus{
+  border-color:rgba(240,165,0,0.5);
+  box-shadow:0 0 0 3px rgba(240,165,0,0.08);
+}
+.form-select option{
+  background:var(--navy-mid);
+  color:var(--white);
+}
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.form-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:var(--navy);
+  font-family:'Cairo',sans-serif;
+  font-size:18px;
+  font-weight:900;
+  padding:15px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+  margin-top:8px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 30px rgba(240,165,0,0.4);
+}
+.form-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 40px rgba(240,165,0,0.6);
+}
+.form-note{
+  text-align:center;
+  font-size:13px;
+  color:var(--text-muted);
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.testi-card{
+  background:var(--navy-card);
+  border:1px solid rgba(240,165,0,0.1);
+  border-radius:16px;
+  padding:26px 22px;
+  transition:transform .3s,border-color .3s;
+}
+.testi-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(240,165,0,0.25);
+}
+.testi-stars{
+  display:flex;
+  gap:3px;
+  margin-bottom:14px;
+}
+.star{color:var(--gold);font-size:16px}
+.testi-text{
+  font-size:14px;
+  line-height:1.8;
+  color:var(--gray-light);
+  margin-bottom:18px;
+  font-style:italic;
+}
+.testi-footer{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-top:1px solid rgba(240,165,0,0.08);
+  padding-top:14px;
+}
+.testi-avatar{
+  width:42px;height:42px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  font-weight:700;
+  color:var(--navy);
+  flex-shrink:0;
+}
+.testi-name{
+  font-size:14px;
+  font-weight:700;
+}
+.testi-tag{
+  font-size:12px;
+  color:var(--gold);
+  margin-top:2px;
+}
+
+/* ─── PAYMENT SECTION ─── */
+.payment-section{
+  background:var(--navy-mid);
+  padding:60px 0;
+}
+.payment-methods{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  justify-content:center;
+  margin-top:40px;
+}
+.pm-badge{
+  background:var(--navy-card);
+  border:1px solid rgba(240,165,0,0.15);
+  border-radius:12px;
+  padding:14px 24px;
+  font-size:15px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition:border-color .2s,transform .2s;
+}
+.pm-badge:hover{
+  border-color:rgba(240,165,0,0.35);
+  transform:translateY(-2px);
+}
+.pm-icon{font-size:22px}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--navy);
+  border-top:1px solid rgba(240,165,0,0.1);
+  padding:60px 24px 30px;
+}
+.footer-inner{
+  max-width:1200px;
+  margin:0 auto;
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:48px;
+  margin-bottom:48px;
+}
+.footer-brand{}
+.footer-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+  text-decoration:none;
+}
+.footer-brand-desc{
+  font-size:14px;
+  color:var(--gray);
+  line-height:1.8;
+  margin-bottom:24px;
+  max-width:300px;
+}
+.social-links{
+  display:flex;
+  gap:12px;
+}
+.social-btn{
+  width:42px;height:42px;
+  background:rgba(240,165,0,0.08);
+  border:1px solid rgba(240,165,0,0.2);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s;
+  cursor:pointer;
+}
+.social-btn:hover{
+  background:rgba(240,165,0,0.15);
+  border-color:rgba(240,165,0,0.4);
+  transform:translateY(-2px);
+}
+.footer-col h4{
+  font-size:15px;
+  font-weight:700;
+  color:var(--gold-light);
+  margin-bottom:18px;
+}
+.footer-links{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.footer-links a{
+  font-size:14px;
+  color:var(--gray);
+  text-decoration:none;
+  transition:color .2s;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.footer-links a::before{
+  content:'←';
+  font-size:11px;
+  color:var(--gold);
+  opacity:0;
+  transition:opacity .2s;
+}
+.footer-links a:hover{color:var(--gold-light)}
+.footer-links a:hover::before{opacity:1}
+.footer-bottom{
+  border-top:1px solid rgba(240,165,0,0.08);
+  padding-top:24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.footer-copy{
+  font-size:13px;
+  color:var(--text-muted);
+}
+.footer-made{
+  font-size:13px;
+  color:var(--text-muted);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.footer-made .heart{color:#ef4444;animation:heartbeat 1.5s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ─── SUCCESS TOAST ─── */
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg,#16a34a,#15803d);
+  color:#fff;
+  padding:14px 28px;
+  border-radius:12px;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;
+  font-size:15px;
+  z-index:999;
+  transition:transform .4s ease;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-visual{order:-1}
+  .hero-card-visual{width:100%;max-width:340px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-top>:first-child{grid-column:1/-1}
+  .fb1,.fb2,.fb3{display:none}
+}
+@media(max-width:640px){
+  .trust-bar-inner{gap:18px}
+  .nav-links{display:none}
+  .hero-stats{gap:20px}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .hero-actions{flex-direction:column}
+  .btn-primary,.btn-secondary{justify-content:center}
+  .packages-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+  .packages-grid{grid-template-columns:1fr}
+  .hero-card-visual{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <span class="trust-badge"><span class="badge-icon">✔</span> متجر مضمون 100%</span>
+    <span class="trust-badge"><span class="badge-icon">⚡</span> شحن فوري</span>
+    <span class="trust-badge"><span class="badge-icon">🔒</span> دفع آمن</span>
+    <span class="trust-badge"><span class="badge-icon">🎮</span> دعم فني سريع</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🎮</div>
+      <div>
+        <div class="logo-text">ميدو ستور</div>
+        <div class="logo-sub">شحن شدات ببجي</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#packages">الباقات</a></li>
+      <li><a href="#features">المميزات</a></li>
+      <li><a href="#order">اشحن الآن</a></li>
+      <li><a href="#testimonials">آراء العملاء</a></li>
+      <li><a href="#order" class="nav-cta">🚀 اشحن الآن</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        المتجر الأول لشحن شدات ببجي في مصر
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">ميدو ستور</span>
+        <span class="line2">شحن شدات ببجي بأفضل الأسعار</span>
+      </h1>
+      <p class="hero-desc">
+        أسرع وأضمن طريقة لشحن الشدات (UC) في لعبة PUBG Mobile بأقل الأسعار وأعلى جودة. شحن فوري خلال دقائق ودعم فني على مدار الساعة.
+      </p>
+      <div class="hero-actions">
+        <a href="#packages" class="btn-primary">🎮 اشحن الآن</a>
+        <a href="#order" class="btn-secondary">📋 سجّل طلبك</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">+50K</span>
+          <span class="stat-label">عميل سعيد</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">99.9%</span>
+          <span class="stat-label">نسبة النجاح</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3 دقائق</span>
+          <span class="stat-label">متوسط وقت الشحن</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-visual">
+        <div class="hc-badge">🎯 الأكثر مبيعاً</div>
+        <div class="hc-uc-display">
+          <span class="uc-coin">💎</span>
+          <span class="uc-amount">1800</span>
+          <span class="uc-label">Unknown Cash (UC)</span>
+        </div>
+        <div class="hc-price">
+          <span class="hc-price-label">السعر</span>
+          <span class="hc-price-val">600 جنيه</span>
+        </div>
+        <button class="hc-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">⚡ اشحن الآن فوراً</button>
+      </div>
+      <div class="float-badge fb1"><span class="fb-icon">⚡</span> <span>شحن فوري</span></div>
+      <div class="float-badge fb2"><span class="fb-icon">🔒</span> <span>100% آمن</span></div>
+      <div class="float-badge fb3"><span class="fb-icon">⭐</span> <span>5 نجوم</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PACKAGES -->
+<section class="packages-section" id="packages">
+  <div class="section" style="padding-top:80px;padding-bottom:80px">
+    <div class="section-header reveal">
+      <div class="section-tag">💎 الباقات المتاحة</div>
+      <h2 class="section-title">اختر <span>باقة الشدات</span> المناسبة لك</h2>
+      <p class="section-desc">أسعار تنافسية لجميع باقات UC في PUBG Mobile مع شحن فوري مضمون</p>
+    </div>
+    <div class="packages-grid">
+
+      <div class="pkg-card reveal">
+        <div class="pkg-glow"></div>
+        <span class="pkg-icon">💠</span>
+        <span class="pkg-uc">60 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">55 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('60 UC - 25 جنيه')">⚡ اشحن الآن</button>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-glow"></div>
+        <span class="pkg-icon">💎</span>
+        <span class="pkg-uc">120 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">100 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('325 UC - 120 جنيه')">⚡ اشحن الآن</button>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-glow"></div>
+        <span class="pkg-icon">💎</span>
+        <span class="pkg-uc">325 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">230 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('325 UC - 120 جنيه')">⚡ اشحن الآن</button>
+      </div>
+      <div class="pkg-card reveal">
+        <div class="pkg-glow"></div>
+        <span class="pkg-icon">💎</span>
+        <span class="pkg-uc">360 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">265 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('325 UC - 120 جنيه')">⚡ اشحن الآن</button>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-glow"></div>
+        <span class="pkg-icon">🔷</span>
+        <span class="pkg-uc">660 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">500 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('660 UC - 240 جنيه')">⚡ اشحن الآن</button>
+      </div>
+
+      <div class="pkg-card popular reveal">
+        <div class="pkg-glow"></div>
+        <div class="popular-badge">🔥 الأكثر طلباً</div>
+        <span class="pkg-icon">👑</span>
+        <span class="pkg-uc">1800 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">1250 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('1800 UC - 600 جنيه')">⚡ اشحن الآن</button>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-glow"></div>
+        <span class="pkg-icon">🏆</span>
+        <span class="pkg-uc">3850 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">2500 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('3850 UC - 1200 جنيه')">⚡ اشحن الآن</button>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-glow"></div>
+        <span class="pkg-icon">💫</span>
+        <span class="pkg-uc">8100 UC</span>
+        <span class="pkg-name">Unknown Cash</span>
+        <div class="pkg-divider"></div>
+        <span class="pkg-price">5280 جنيه</span>
+        <span class="pkg-price-label">جنيه مصري</span>
+        <button class="pkg-btn" onclick="selectPackage('8100 UC - 2400 جنيه')">⚡ اشحن الآن</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section">
+    <div class="section-header reveal">
+      <div class="section-tag">✨ لماذا تختارنا</div>
+      <h2 class="section-title">مميزات <span>ميدو ستور</span></h2>
+      <p class="section-desc">نقدم لك أفضل تجربة شحن شدات ببجي في مصر</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">شحن فوري خلال دقائق</div>
+        <p class="feat-desc">يصلك الشحن خلال دقائق معدودة بعد تأكيد الدفع مباشرةً دون أي تأخير</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">💰</div>
+        <div class="feat-title">أسعار منافسة</div>
+        <p class="feat-desc">نضمن لك أقل الأسعار في السوق مع أعلى جودة خدمة وشحن موثوق</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🎧</div>
+        <div class="feat-title">دعم فني 24/7</div>
+        <p class="feat-desc">فريق دعمنا متاح على مدار الساعة طوال أيام الأسبوع لمساعدتك في أي وقت</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">💳</div>
+        <div class="feat-title">طرق دفع متعددة</div>
+        <p class="feat-desc">ندعم فودافون كاش، وي باي، إنستاباي، وبطاقات الائتمان لراحتك</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-title">متجر موثوق وآمن</div>
+        <p class="feat-desc">أكثر من 50,000 عميل سعيد يثقون بنا، متجر محمي بأعلى معايير الأمان</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🎮</div>
+        <div class="feat-title">شحن رسمي وآمن</div>
+        <p class="feat-desc">نشحن عبر القنوات الرسمية لضمان وصول شداتك بشكل آمن لحسابك</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ORDER FORM -->
+<section class="form-section" id="order">
+  <div class="section" style="padding-top:80px;padding-bottom:80px">
+    <div class="section-header reveal">
+      <div class="section-tag">📋 سجّل طلبك</div>
+      <h2 class="section-title">اشحن شداتك <span>الآن</span></h2>
+      <p class="section-desc">أكمل البيانات أدناه وسنتواصل معك لإتمام عملية الشحن فوراً</p>
+    </div>
+    <div class="form-wrapper reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="pubg-id">معرّف اللاعب (PUBG ID) <span class="req">*</span></label>
+          <input class="form-input" type="text" id="pubg-id" placeholder="أدخل الـ ID هنا" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="player-name">اسم اللاعب <span class="req">*</span></label>
+          <input class="form-input" type="text" id="player-name" placeholder="اسمك في اللعبة" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pkg-select">اختيار الباقة <span class="req">*</span></label>
+        <select class="form-select" id="pkg-select" required>
+          <option value="" disabled selected>اختر باقة الشدات</option>
+          <option value="60 UC - 25 جنيه">💠 60 UC — 25 جنيه</option>
+          <option value="325 UC - 120 جنيه">💎 325 UC — 120 جنيه</option>
+          <option value="660 UC - 240 جنيه">🔷 660 UC — 240 جنيه</option>
+          <option value="1800 UC - 600 جنيه">👑 1800 UC — 600 جنيه (الأكثر طلباً)</option>
+          <option value="3850 UC - 1200 جنيه">🏆 3850 UC — 1200 جنيه</option>
+          <option value="8100 UC - 2400 جنيه">💫 8100 UC — 2400 جنيه</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="phone">رقم الهاتف <span class="req">*</span></label>
+        <input class="form-input" type="tel" id="phone" placeholder="01XXXXXXXXX" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="notes">ملاحظات إضافية</label>
+        <input class="form-input" type="text" id="notes" placeholder="أي ملاحظات أو تعليمات إضافية...">
+      </div>
+      <button class="form-submit" onclick="submitOrder()">🚀 إرسال الطلب</button>
+      <div class="form-note">🔒 بياناتك محمية ومشفّرة بالكامل • ⚡ سيتم التواصل معك خلال دقائق</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section">
+    <div class="section-header reveal">
+      <div class="section-tag">⭐ آراء العملاء</div>
+      <h2 class="section-title">ماذا يقول <span>عملاؤنا</span></h2>
+      <p class="section-desc">آلاف العملاء الراضين يتحدثون عن تجربتهم مع ميدو ستور</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"أفضل متجر شحن ببجي على الإطلاق! الشحن وصل خلال 3 دقائق بس وكل حاجة تمام. مش هشحن من غير ميدو ستور بعد كده 🔥"</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">أح</div>
+          <div>
+            <div class="testi-name">أحمد محمود</div>
+            <div class="testi-tag">⚡ عميل موثوق</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"الأسعار أرخص بكتير من أي حتة تانية وخدمة العملاء ممتازة. بعت ايميل الساعة 2 الصبح ورد عليا على طول. شكراً ميدو ستور!"</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">مي</div>
+          <div>
+            <div class="testi-name">مياسم علي</div>
+            <div class="testi-tag">🎮 لاعبة محترفة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"بشحن من ميدو ستور من سنتين وفي أي مشكلة بتتحل فوري. الدعم الفني تحفة والشحن ضمان 100%. ما في أحسن منهم!"</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">عم</div>
+          <div>
+            <div class="testi-name">عمر حسن</div>
+            <div class="testi-tag">👑 عميل VIP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"خدمة ممتازة ومحترمة. سعر 660 UC بـ240 جنيه ده كلام! ووصلني في أقل من 5 دقائق. أنصح الكل يتعامل مع ميدو ستور."</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">سا</div>
+          <div>
+            <div class="testi-name">سارة إبراهيم</div>
+            <div class="testi-tag">⭐ عميل مخلص</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"متجر احترافي بجد. الموقع سهل واضح والدفع بوداداي كاش بدون أي مشاكل. وبعد الدفع بدقيقتين وصل الشحن. تسلم إيدك!"</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">كر</div>
+          <div>
+            <div class="testi-name">كريم طارق</div>
+            <div class="testi-tag">🏆 عميل دهبي</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"جربت متاجر كتير قبل كده بس ميدو ستور الأفضل على طول. الشدات بتوصل بسرعة والأسعار منافسة جداً. متجري المفضل!"</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">نو</div>
+          <div>
+            <div class="testi-name">نورا محمد</div>
+            <div class="testi-tag">🎯 لاعبة متميزة</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PAYMENT METHODS -->
+<section class="payment-section">
+  <div class="section" style="padding-top:60px;padding-bottom:60px">
+    <div class="section-header reveal">
+      <div class="section-tag">💳 طرق الدفع</div>
+      <h2 class="section-title">ادفع بالطريقة <span>المناسبة لك</span></h2>
+    </div>
+    <div class="payment-methods reveal">
+      <div class="pm-badge"><span class="pm-icon">📱</span> فودافون كاش</div>
+      <div class="pm-badge"><span class="pm-icon">💜</span> وي باي</div>
+      <div class="pm-badge"><span class="pm-icon">🟠</span> أورنج موني</div>
+      <div class="pm-badge"><span class="pm-icon">⚡</span> إنستاباي</div>
+      <div class="pm-badge"><span class="pm-icon">💳</span> فيزا / ماستر كارد</div>
+      <div class="pm-badge"><span class="pm-icon">🏦</span> تحويل بنكي</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="logo-icon">🎮</div>
+          <div>
+            <div class="logo-text">ميدو ستور</div>
+            <div class="logo-sub">شحن شدات ببجي</div>
+          </div>
+        </a>
+        <p class="footer-brand-desc">متجرك الأول والمضمون لشحن شدات PUBG Mobile في مصر والعالم العربي. شحن فوري وأسعار منافسة وخدمة عملاء احترافية على مدار الساعة.</p>
+        <div class="social-links">
+          <a class="social-btn" href="#" title="فيسبوك">📘</a>
+          <a class="social-btn" href="#" title="واتساب">📱</a>
+          <a class="social-btn" href="#" title="تيليجرام">✈️</a>
+          <a class="social-btn" href="#" title="إنستجرام">📸</a>
+          <a class="social-btn" href="#" title="تيك توك">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="#packages">باقات الشحن</a></li>
+          <li><a href="#features">مميزاتنا</a></li>
+          <li><a href="#order">اشحن الآن</a></li>
+          <li><a href="#testimonials">آراء العملاء</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><a href="#">واتساب: 01XXXXXXXXX</a></li>
+          <li><a href="#">تيليجرام: @midostore</a></li>
+          <li><a href="#">فيسبوك: Mido Store</a></li>
+          <li><a href="#">الدعم الفني 24/7</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 ميدو ستور — جميع الحقوق محفوظة</div>
+      <div class="footer-made">صُنع بـ<span class="heart">❤️</span> لعشاق ببجي</div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تم إرسال طلبك بنجاح! سيتواصل معك فريقنا خلال دقائق.</div>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:0.1});
+reveals.forEach(r => io.observe(r));
+
+// Select package from card
+function selectPackage(pkg){
+  document.getElementById('pkg-select').value = pkg;
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    document.getElementById('pkg-select').style.borderColor='rgba(240,165,0,0.7)';
+    setTimeout(()=>document.getElementById('pkg-select').style.borderColor='',1500);
+  },600);
+}
+
+// Submit order
+function submitOrder(){
+  const id = document.getElementById('pubg-id').value.trim();
+  const name = document.getElementById('player-name').value.trim();
+  const pkg = document.getElementById('pkg-select').value;
+  const phone = document.getElementById('phone').value.trim();
+  if(!id || !name || !pkg || !phone){
+    const inputs = [
+      {el:document.getElementById('pubg-id'),val:id},
+      {el:document.getElementById('player-name'),val:name},
+      {el:document.getElementById('pkg-select'),val:pkg},
+      {el:document.getElementById('phone'),val:phone}
+    ];
+    inputs.forEach(i=>{
+      if(!i.val){
+        i.el.style.borderColor='rgba(239,68,68,0.6)';
+        i.el.style.boxShadow='0 0 0 3px rgba(239,68,68,0.08)';
+        setTimeout(()=>{i.el.style.borderColor='';i.el.style.boxShadow='';},2000);
+      }
+    });
+    return;
+  }
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),4000);
+  // Reset
+  ['pubg-id','player-name','phone','notes'].forEach(id=>{document.getElementById(id).value=''});
+  document.getElementById('pkg-select').value='';
+}
+
+// Animate hero stats counter
+function animateCount(el, end, suffix=''){
+  let start = 0;
+  const dur = 1800;
+  const step = (timestamp) => {
+    if(!start) start = timestamp;
+    const prog = Math.min((timestamp - start)/dur, 1);
+    const val = Math.floor(prog * end);
+    el.textContent = val.toLocaleString('ar') + suffix;
+    if(prog < 1) requestAnimationFrame(step);
+    else el.textContent = end.toLocaleString('ar') + suffix;
+  };
+  requestAnimationFrame(step);
+}
+
+// Trigger counter when hero visible
+const heroObserver = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    const nums = document.querySelectorAll('.stat-num');
+    animateCount(nums[0], 50000, '+');
+    heroObserver.disconnect();
+  }
+},{threshold:0.5});
+const heroEl = document.querySelector('.hero-stats');
+if(heroEl) heroObserver.observe(heroEl);
+</script>
+</body>
+</html>
